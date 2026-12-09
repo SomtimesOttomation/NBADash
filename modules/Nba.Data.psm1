@@ -8,9 +8,9 @@ $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function New-NbaShared {
     param([string]$CacheDir, [int]$LiveSeconds = 30,
-          [string]$EspnBase = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba',
+          [string]$EspnBase = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba',
           [string]$EspnWebBase = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba',
-          [string]$EspnV2Base = 'https://site.api.espn.com/apis/v2/sports/basketball/nba',
+          [string]$EspnV2Base = 'https://site.web.api.espn.com/apis/v2/sports/basketball/nba',
           [string]$EspnCommonBase = 'https://site.web.api.espn.com/apis/common/v3',
           [string]$EspnCoreBase = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba')
     $traffic = [hashtable]::Synchronized(@{ Requests = 0; Errors = 0; Bytes = [long]0; Wire = [long]0; Last = ''; ByKind = @{}; Started = (Get-Date) })
