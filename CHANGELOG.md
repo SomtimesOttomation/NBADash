@@ -10,6 +10,11 @@ _Nothing yet._
 
 ## Released
 
+### v0.22.1
+
+**Bug/Fix**
+- ESPN scoreboard, teams and standings now use site.web.api.espn.com, because site.api.espn.com returned 403 on some connections, such as VPNs. The nightly sync and the probe script use the same host.
+
 ### v0.22.0
 
 **Feature**

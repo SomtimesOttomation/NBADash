@@ -1,6 +1,6 @@
 # Navigation bar spec (shared by all dashes)
 
-Reference implementation: NBADash v0.22.0 (`ui/index.html`, `ui/css/app.css`, `ui/js/app.js`).
+Reference implementation: NBADash v0.22.1 (`ui/index.html`, `ui/css/app.css`, `ui/js/app.js`).
 Every dash that runs in DashLauncher (NBADash, F1Dash, FADash, ...) uses this bar so they look and behave the same.
 
 ## Layout
