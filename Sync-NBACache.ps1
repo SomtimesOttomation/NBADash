@@ -40,7 +40,7 @@ param(
     [switch]$FullSeason,             # go back to opening night instead of the 7-day window (finished days are skipped, so it can resume)
     [switch]$NoBoxes,                # scoreboards only: do not download box scores
     [switch]$HistoryOnly,            # skip rosters, standings and injuries (use with -FullSeason)
-    [string]$EspnBase = 'https://site.api.espn.com',    # only changed by tests
+    [string]$EspnBase = 'https://site.web.api.espn.com',    # only changed by tests
     [switch]$KeepRaw                 # also keep the raw ESPN JSON under cache\raw (for checking field names)
 )
 
@@ -664,7 +664,7 @@ function Save-BoxScore {
     # Downloads one finished game's summary and writes the compact box score. Returns $true when a file was saved.
     param([string]$Id, [string]$Date, [string]$Name)
     $bxPath = Join-Path $CacheDir ("boxscores\" + $Id + '.json')
-    $sum = Get-Json "$($EspnBase -replace 'site\.api', 'site.web.api')/apis/site/v2/sports/basketball/nba/summary?region=us&lang=en&contentorigin=espn&event=$Id" 'boxscore' ("summary-" + $Id)
+    $sum = Get-Json "$EspnBase/apis/site/v2/sports/basketball/nba/summary?region=us&lang=en&contentorigin=espn&event=$Id" 'boxscore' ("summary-" + $Id)
     if (-not $sum -or -not $sum.boxscore) {
         $sum = Get-Json "$espn/summary?event=$Id" 'boxscore' ("summary-alt-" + $Id)
     }

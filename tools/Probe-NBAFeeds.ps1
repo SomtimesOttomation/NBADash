@@ -125,7 +125,7 @@ Out-Line ''
 $et    = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Eastern Standard Time')
 $today = $et.ToString('yyyyMMdd')
 $yday  = $et.AddDays(-1).ToString('yyyyMMdd')
-$espn  = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+$espn  = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba'
 Out-Line "Eastern date now: $today   'last night' date: $yday   team: $Team   season: $Season"
 Out-Line ''
 
@@ -219,7 +219,7 @@ else {
 }
 
 # ---------------------------------------------------------------- 7. standings
-$st = Get-Feed 'espn-standings' 'https://site.api.espn.com/apis/v2/sports/basketball/nba/standings'
+$st = Get-Feed 'espn-standings' 'https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings'
 $kids = @($st.children)
 Add-Finding 'Standings' 'Conferences' ($kids.Count -eq 2) (($kids | ForEach-Object { $_.name }) -join ', ')
 $entries = @($kids[0].standings.entries)
